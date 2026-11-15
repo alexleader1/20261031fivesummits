@@ -461,6 +461,9 @@ a { color: var(--accent); }
   margin: 0 auto 1.9rem; font-size: 1.02rem;
 }
 .contact .btn-primary { box-shadow: 0 8px 26px -8px rgba(37,99,235,.75); }
+.contact .contact-email { margin: 1rem auto 0; font-size: .98rem; }
+.contact-email a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid currentColor; }
+.contact-email a:hover { color: var(--accent); }
 .contact-note {
   margin-top: 1.4rem; font-size: .82rem;
   color: #7A8AA5; letter-spacing: .01em;
@@ -550,7 +553,7 @@ footer {
       <div><dt>Target EBITDA</dt><dd>$750K–$1.5M+</dd></div>
       <div><dt>Revenue Range</dt><dd>$3M–$10M</dd></div>
       <div><dt>Geography</dt><dd>NYC Metro / Northeast</dd></div>
-      <div><dt>Structure</dt><dd>Majority / 100%</dd></div>
+      <div><dt>Structure</dt><dd>100% Acquisition</dd></div>
     </dl>
   </div>
 </header>
@@ -708,8 +711,8 @@ footer {
           </svg>
           <span id="emailLabel">Submit Opportunity via Email</span>
         </a>
-        <p>
-        </p>
+        <p class="contact-email"><a id="emailText" href="#"></a></p>
+        <p></p>
         <p class="contact-note">Typical response within one business day.</p>
       </div>
     </div>
@@ -757,6 +760,9 @@ footer {
   btn.setAttribute("href", "mailto:" + addr + "?subject=" +
     encodeURIComponent("Acquisition Opportunity - Confidential"));
   btn.setAttribute("aria-label", "Email " + addr);
+  var emailText = document.getElementById("emailText");
+  emailText.textContent = addr;
+  emailText.setAttribute("href", btn.getAttribute("href"));
 
   /* ---- Sticky nav border ---- */
   var nav = document.getElementById("nav");
